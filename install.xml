@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<modification>
+	<name>PC Sync - Автоматическое управление наличием компьютеров</name>
+	<code>pcsync</code>
+	<version>2.0.0</version>
+	<author>Maximka Lomakin</author>
+	<link>https://t.me/tagtagtagr</link>
+
+	<file path="catalog/controller/common/cron.php">
+		<operation>
+			<search><![CDATA[
+			foreach ($results as $result) {
+			]]></search>
+			<add position="before"><![CDATA[
+			// PC Sync - Check component availability
+			$this->load->controller('extension/module/pcsync/checkAvailability');
+			]]></add>
+		</operation>
+	</file>
+</modification>

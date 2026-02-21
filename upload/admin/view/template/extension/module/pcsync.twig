@@ -1,0 +1,275 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="pull-right">
+        <button type="submit" form="form-module" data-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa fa-save"></i></button>
+        <a href="{{ cancel }}" data-toggle="tooltip" title="{{ button_cancel }}" class="btn btn-default"><i class="fa fa-reply"></i></a>
+      </div>
+      <h1>{{ heading_title }}</h1>
+      <ul class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+        <li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="container-fluid">
+    {% if error_warning %}
+    <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    {% if success %}
+    <div class="alert alert-success alert-dismissible"><i class="fa fa-check-circle"></i> {{ success }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    <div class="panel panel-default">
+      <div class="panel-heading">
+        <h3 class="panel-title"><i class="fa fa-pencil"></i> {{ text_edit }}</h3>
+      </div>
+      <div class="panel-body">
+        <form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-module" class="form-horizontal">
+          
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-status">{{ entry_status }}</label>
+            <div class="col-sm-10">
+              <select name="status" id="input-status" class="form-control">
+                {% if status %}
+                <option value="1" selected="selected">{{ text_enabled }}</option>
+                <option value="0">{{ text_disabled }}</option>
+                {% else %}
+                <option value="1">{{ text_enabled }}</option>
+                <option value="0" selected="selected">{{ text_disabled }}</option>
+                {% endif %}
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="col-sm-3 control-label">
+              <span data-toggle="tooltip" title="{{ help_category_ids }}">{{ entry_category_ids }}</span>
+            </label>
+            <div class="col-sm-9">
+              <div style="position: relative;">
+                <div class="input-group">
+                  <input type="text" name="pcsync_category" value="" placeholder="{{ entry_category_ids }}" id="input-pcsync-category" class="form-control" autocomplete="off">
+                  <span class="input-group-addon"><i class="fa fa-bars"></i></span>
+                </div>
+                <ul class="dropdown-menu" id="pcsync-category-autocomplete" style="position: absolute; top: 100%; left: 0; right: 0; max-height: 250px; overflow-y: auto; z-index: 1000;"></ul>
+              </div>
+              <div id="pcsync-category-well" class="well well-sm" style="height: 150px; overflow: auto; margin-top: 5px;">
+                {% for id in category_ids %}
+                <div id="pcsync-category-item-{{ id }}">
+                  <i class="fa fa-minus-circle" style="cursor: pointer;" title="{{ text_deselect_all }}"></i> {{ category_selected[id] is defined ? category_selected[id] : id }}
+                  <input type="hidden" name="category_ids[]" value="{{ id }}">
+                </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="col-sm-3 control-label">
+              <span data-toggle="tooltip" title="{{ help_attribute_ids }}">{{ entry_attribute_ids }}</span>
+            </label>
+            <div class="col-sm-9">
+              <div style="position: relative;">
+                <div class="input-group">
+                  <input type="text" name="pcsync_attribute" value="" placeholder="{{ entry_attribute_ids }}" id="input-pcsync-attribute" class="form-control" autocomplete="off">
+                  <span class="input-group-addon"><i class="fa fa-list"></i></span>
+                </div>
+                <ul class="dropdown-menu" id="pcsync-attribute-autocomplete" style="position: absolute; top: 100%; left: 0; right: 0; max-height: 250px; overflow-y: auto; z-index: 1000;"></ul>
+              </div>
+              <span class="help-block">{{ help_attribute_ids }}</span>
+              <div id="pcsync-attribute-well" class="well well-sm" style="height: 150px; overflow: auto; margin-top: 5px;">
+                {% for id in attribute_ids %}
+                <div id="pcsync-attribute-item-{{ id }}">
+                  <i class="fa fa-minus-circle" style="cursor: pointer;" title="{{ text_deselect_all }}"></i> {{ attribute_selected[id] is defined ? attribute_selected[id] : id }}
+                  <input type="hidden" name="attribute_ids[]" value="{{ id }}">
+                </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="col-sm-3 control-label">
+              <span data-toggle="tooltip" title="{{ help_component_category_ids }}">{{ entry_component_category_ids }}</span>
+            </label>
+            <div class="col-sm-9">
+              <div style="position: relative;">
+                <div class="input-group">
+                  <input type="text" name="pcsync_component_category" value="" placeholder="{{ entry_component_category_ids }}" id="input-pcsync-component-category" class="form-control" autocomplete="off">
+                  <span class="input-group-addon"><i class="fa fa-bars"></i></span>
+                </div>
+                <ul class="dropdown-menu" id="pcsync-component-category-autocomplete" style="position: absolute; top: 100%; left: 0; right: 0; max-height: 250px; overflow-y: auto; z-index: 1000;"></ul>
+              </div>
+              <div id="pcsync-component-category-well" class="well well-sm" style="height: 150px; overflow: auto; margin-top: 5px;">
+                {% for id in component_category_ids %}
+                <div id="pcsync-component-category-item-{{ id }}">
+                  <i class="fa fa-minus-circle" style="cursor: pointer;" title="{{ text_deselect_all }}"></i> {{ component_category_selected[id] is defined ? component_category_selected[id] : id }}
+                  <input type="hidden" name="component_category_ids[]" value="{{ id }}">
+                </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-in-stock-quantity">{{ entry_in_stock_quantity }}</label>
+            <div class="col-sm-10">
+              <input type="number" name="in_stock_quantity" value="{{ in_stock_quantity }}" placeholder="{{ entry_in_stock_quantity }}" id="input-in-stock-quantity" class="form-control" />
+              <span class="help-block">{{ help_in_stock_quantity }}</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-out-of-stock-quantity">{{ entry_out_of_stock_quantity }}</label>
+            <div class="col-sm-10">
+              <input type="number" name="out_of_stock_quantity" value="{{ out_of_stock_quantity }}" placeholder="{{ entry_out_of_stock_quantity }}" id="input-out-of-stock-quantity" class="form-control" />
+              <span class="help-block">{{ help_out_of_stock_quantity }}</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-in-stock-action">{{ entry_in_stock_action }}</label>
+            <div class="col-sm-10">
+              <select name="in_stock_action" id="input-in-stock-action" class="form-control">
+                <option value="quantity" {% if in_stock_action == 'quantity' %}selected="selected"{% endif %}>{{ text_quantity }}</option>
+                <option value="status" {% if in_stock_action == 'status' %}selected="selected"{% endif %}>{{ text_status }}</option>
+                <option value="both" {% if in_stock_action == 'both' %}selected="selected"{% endif %}>{{ text_both }}</option>
+              </select>
+              <span class="help-block">{{ help_in_stock_action }}</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-out-of-stock-action">{{ entry_out_of_stock_action }}</label>
+            <div class="col-sm-10">
+              <select name="out_of_stock_action" id="input-out-of-stock-action" class="form-control">
+                <option value="quantity" {% if out_of_stock_action == 'quantity' %}selected="selected"{% endif %}>{{ text_quantity }}</option>
+                <option value="status" {% if out_of_stock_action == 'status' %}selected="selected"{% endif %}>{{ text_status }}</option>
+                <option value="both" {% if out_of_stock_action == 'both' %}selected="selected"{% endif %}>{{ text_both }}</option>
+              </select>
+              <span class="help-block">{{ help_out_of_stock_action }}</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-in-stock-status">{{ entry_in_stock_status }}</label>
+            <div class="col-sm-10">
+              <select name="in_stock_status" id="input-in-stock-status" class="form-control">
+                <option value="1" {% if in_stock_status == 1 %}selected="selected"{% endif %}>{{ text_enabled }}</option>
+                <option value="0" {% if in_stock_status == 0 %}selected="selected"{% endif %}>{{ text_disabled }}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-out-of-stock-status">{{ entry_out_of_stock_status }}</label>
+            <div class="col-sm-10">
+              <select name="out_of_stock_status" id="input-out-of-stock-status" class="form-control">
+                <option value="1" {% if out_of_stock_status == 1 %}selected="selected"{% endif %}>{{ text_enabled }}</option>
+                <option value="0" {% if out_of_stock_status == 0 %}selected="selected"{% endif %}>{{ text_disabled }}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-search-method">{{ entry_search_method }}</label>
+            <div class="col-sm-10">
+              <select name="search_method" id="input-search-method" class="form-control">
+                <option value="exact" {% if search_method == 'exact' %}selected="selected"{% endif %}>{{ text_exact }}</option>
+                <option value="ends_with" {% if search_method == 'ends_with' %}selected="selected"{% endif %}>{{ text_ends_with }}</option>
+              </select>
+              <span class="help-block">{{ help_search_method }}</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-batch-size">{{ entry_batch_size }}</label>
+            <div class="col-sm-10">
+              <input type="number" name="batch_size" value="{{ batch_size }}" placeholder="{{ entry_batch_size }}" id="input-batch-size" class="form-control" min="100" max="5000" />
+              <span class="help-block">{{ help_batch_size }}</span>
+            </div>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="text/javascript"><!--
+(function() {
+  var categoryAutocompleteUrl = '{{ category_autocomplete|e('js') }}';
+  var attributeAutocompleteUrl = '{{ attribute_autocomplete|e('js') }}';
+  var requestTimeout = null;
+
+  function doAutocomplete(input, dropdown, url, idKey, nameKey, wellId, itemPrefix, inputName) {
+    var $input = $(input);
+    var $dropdown = $(dropdown);
+    var $well = $(wellId);
+    $input.on('focus keyup', function() {
+      var val = $input.val().trim();
+      if (val.length < 1) {
+        $dropdown.hide().empty();
+        return;
+      }
+      clearTimeout(requestTimeout);
+      requestTimeout = setTimeout(function() {
+        $.get(url, { filter_name: val }, function(json) {
+          $dropdown.empty();
+          if (json && json.length) {
+            $.each(json, function(i, row) {
+              var id = row[idKey] !== undefined ? row[idKey] : row['category_id'] || row['attribute_id'];
+              var name = (row[nameKey] !== undefined ? row[nameKey] : row['name']) || '';
+              if ($well.find('input[name="' + inputName + '"][value="' + id + '"]').length) return;
+              var $li = $('<li data-value="' + id + '"><a href="#">' + $('<span>').text(name).html() + '</a></li>');
+              $dropdown.append($li);
+            });
+            $dropdown.show();
+          } else {
+            $dropdown.hide();
+          }
+        }, 'json').fail(function() { $dropdown.hide().empty(); });
+      }, 250);
+    });
+    $input.on('blur', function() {
+      setTimeout(function() { $dropdown.hide(); }, 200);
+    });
+    $(document).on('click', dropdown + ' li a', function(e) {
+      e.preventDefault();
+      var $li = $(this).closest('li');
+      var id = $li.data('value');
+      var name = $li.find('a').text();
+      if ($well.find('input[name="' + inputName + '"][value="' + id + '"]').length) {
+        $dropdown.hide().empty();
+        $input.val('');
+        return;
+      }
+      var escName = $('<div>').text(name).html();
+      $well.append(
+        '<div id="' + itemPrefix + id + '">' +
+        '<i class="fa fa-minus-circle"></i> ' + escName + ' ' +
+        '<input type="hidden" name="' + inputName + '" value="' + id + '">' +
+        '</div>'
+      );
+      $dropdown.hide().empty();
+      $input.val('');
+    });
+  }
+
+  $(document).on('click', '[id^="pcsync-category-item-"], [id^="pcsync-attribute-item-"], [id^="pcsync-component-category-item-"]', function(e) {
+    if ($(e.target).hasClass('fa-minus-circle') || $(e.target).closest('.fa-minus-circle').length) {
+      $(this).remove();
+    }
+  });
+
+  doAutocomplete('#input-pcsync-category', '#pcsync-category-autocomplete', categoryAutocompleteUrl, 'category_id', 'name', '#pcsync-category-well', 'pcsync-category-item-', 'category_ids[]');
+  doAutocomplete('#input-pcsync-attribute', '#pcsync-attribute-autocomplete', attributeAutocompleteUrl, 'attribute_id', 'name', '#pcsync-attribute-well', 'pcsync-attribute-item-', 'attribute_ids[]');
+  doAutocomplete('#input-pcsync-component-category', '#pcsync-component-category-autocomplete', categoryAutocompleteUrl, 'category_id', 'name', '#pcsync-component-category-well', 'pcsync-component-category-item-', 'component_category_ids[]');
+})();
+//--></script>
+{{ footer }}
